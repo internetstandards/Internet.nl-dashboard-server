@@ -15,20 +15,21 @@ puppet-lint = ${bin}/puppet-lint
 inspec = ${bin}/inspec
 
 ssh_user = root
+docker_image_name = ghcr.io/internetstandards/dashboard
 
 # Default action is to install dependencies
 all: | ${bolt} ${sops}
 
 # Targets to perform update of the Dashboard application
 promote_latest_to_staging:
-	docker pull internetstandards/dashboard:latest
-	docker tag internetstandards/dashboard:latest internetstandards/dashboard:staging
-	docker push internetstandards/dashboard:staging
+	docker pull ${docker_image_name}:latest
+	docker tag ${docker_image_name}:latest ${docker_image_name}:staging
+	docker push ${docker_image_name}:staging
 
 promote_staging_to_live:
-	docker pull internetstandards/dashboard:latest
-	docker tag internetstandards/dashboard:latest internetstandards/dashboard:live
-	docker push internetstandards/dashboard:live
+	docker pull ${docker_image_name}:latest
+	docker tag ${docker_image_name}:latest ${docker_image_name}:live
+	docker push ${docker_image_name}:live
 
 update_staging update_live: update_%:
 	${bolt} command run "/usr/local/bin/dashboard-update" --targets $*

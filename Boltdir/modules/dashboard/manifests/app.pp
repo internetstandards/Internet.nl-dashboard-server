@@ -24,7 +24,7 @@ class dashboard::app (
   -> ::Docker::Run['dashboard']
 
   ::docker::run { 'dashboard-static':
-    image                 => "internetstandards/dashboard-static:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard-static:${image_tag}",
     systemd_restart       => always,
     net                   => dashboard,
     health_check_interval => 60,
@@ -55,7 +55,7 @@ class dashboard::app (
   ], '|')
 
   ::docker::run { 'dashboard':
-    image                 => "internetstandards/dashboard:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters      => ['--security-opt seccomp=unconfined'],
     systemd_restart       => always,
     net                   => dashboard,
@@ -111,7 +111,7 @@ class dashboard::app (
   ] -> Exec['migrate-db']
 
   ::docker::run { 'dashboard-worker':
-    image                 => "internetstandards/dashboard:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters      => ['--security-opt seccomp=unconfined'],
     systemd_restart       => always,
     net                   => dashboard,
@@ -144,7 +144,7 @@ class dashboard::app (
 }
 
   ::docker::run { 'dashboard-worker-dramatiq-dns':
-    image                 => "internetstandards/dashboard:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters      => ['--security-opt seccomp=unconfined'],
     systemd_restart       => always,
     net                   => dashboard,
@@ -174,7 +174,7 @@ class dashboard::app (
   }
 
   ::docker::run { 'dashboard-worker-dramatiq-storage':
-    image                 => "internetstandards/dashboard:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters      => ['--security-opt seccomp=unconfined'],
     systemd_restart       => always,
     net                   => dashboard,
@@ -204,7 +204,7 @@ class dashboard::app (
   }
 
   ::docker::run { 'dashboard-worker-reporting':
-    image                 => "internetstandards/dashboard:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters      => ['--security-opt seccomp=unconfined'],
     systemd_restart       => always,
     net                   => dashboard,
@@ -236,7 +236,7 @@ class dashboard::app (
 }
 
   ::docker::run { 'dashboard-worker-scanning':
-    image                 => "internetstandards/dashboard:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters      => ['--security-opt seccomp=unconfined'],
     systemd_restart       => always,
     net                   => dashboard,
@@ -268,7 +268,7 @@ class dashboard::app (
   }
 
   ::docker::run { 'dashboard-scheduler':
-    image                 => "internetstandards/dashboard:${image_tag}",
+    image                 => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters      => ['--security-opt seccomp=unconfined'],
     systemd_restart       => always,
     net                   => dashboard,
@@ -329,7 +329,7 @@ class dashboard::app (
   # cleanup
   ::docker::run { ['worker', 'scheduler']:
     ensure           => absent,
-    image            => "internetstandards/dashboard:${image_tag}",
+    image            => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters => ['--security-opt seccomp=unconfined'],
   }
 

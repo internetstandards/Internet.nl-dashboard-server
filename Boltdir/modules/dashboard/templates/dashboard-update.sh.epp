@@ -10,7 +10,7 @@ fi
 # exit on every error
 set -e
 
-image="internetstandards/dashboard:<%= $image_tag %>"
+image="ghcr.io/internetstandards/dashboard:<%= $image_tag %>"
 
 # save current image as rollback
 /usr/bin/docker tag "${image}" "${image/<%= $image_tag %>/<%= $image_tag %>-1}"
