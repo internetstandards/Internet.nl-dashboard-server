@@ -5,7 +5,11 @@ This repository contains infrastructure and server configuration for the Interne
 ## TL;DR
 Latest image is made during CI steps.
 
-Docker images are here: https://hub.docker.com/r/internetstandards/dashboard/tags
+Public images are published to GitHub Container Registry after successful CI on `main`:
+
+- Backend: [`ghcr.io/internetstandards/dashboard:latest`](https://github.com/orgs/internetstandards/packages/container/package/dashboard)
+- Frontend: [`ghcr.io/internetstandards/dashboard-static:latest`](https://github.com/orgs/internetstandards/packages/container/package/dashboard-static)
+
 
 ### To production:
 ```shell
@@ -39,13 +43,13 @@ Instead of directly applying the changes you can opt to run a noop apply first b
 
     make plan_live
 
-## Updating the Dashboard application from latest image on Docker hub
+## Updating the Dashboard application from GitHub Container Registry
 
-This will update the Dashboard application itself and leave server configuration alone. It will pull in the latest version of the application from Docker Hub and restart all required application components (frontend, worker, etc) to ensure they are up to date.
+This will update the Dashboard application itself and leave server configuration alone. It will pull in the latest version of the application from GitHub Container Registry and restart all required application components (frontend, worker, etc) to ensure they are up to date.
 
 ### Staging auto Continuous Deployment
 
-Staging server is configured to automatically watch for changes to the Docker image `internetstandards/dashboard:latest` on Docker Hub. It will automatically pull in the latest image and restart required services.
+Staging server is configured to automatically watch for changes to the Docker image `ghcr.io/internetstandards/dashboard:latest` on GitHub Container Registry. It will automatically pull in the latest image and restart required services.
 
 Auto update is configured using Systemd. The `dashboard-update.service` oneshot unit executes the `/usr/local/bin/dashboard-update` script. This script will check for and pull in the latest Docker image and restart services in required.
 
@@ -59,7 +63,7 @@ To see when the timer last activated and when it will activate next run: `system
 
 ### Manual staging deploy
 
-Make sure the desired version of image `internetstandards/dashboard:latest` is pushed to Docker hub.
+Make sure the desired version of image `ghcr.io/internetstandards/dashboard:latest` is published to GitHub Container Registry.
 
     make update_staging
 
