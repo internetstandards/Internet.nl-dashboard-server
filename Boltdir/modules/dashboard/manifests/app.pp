@@ -320,7 +320,7 @@ class dashboard::app (
   }
 
   ::docker::run { 'broker':
-    image                 => 'redis',
+    image                 => 'redis:7.2.17-bookworm',
     systemd_restart       => always,
     net                   => dashboard,
     health_check_interval => 60,
