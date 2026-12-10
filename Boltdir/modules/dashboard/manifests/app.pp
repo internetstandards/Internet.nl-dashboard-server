@@ -327,7 +327,7 @@ class dashboard::app (
   }
 
   # cleanup
-  ::docker::run { ['worker', 'scheduler']:
+  ::docker::run { ['worker', 'scheduler', 'dashboard-worker-dramatiq']:
     ensure           => absent,
     image            => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters => ['--security-opt seccomp=unconfined'],
