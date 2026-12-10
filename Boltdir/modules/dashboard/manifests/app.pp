@@ -320,14 +320,14 @@ class dashboard::app (
   }
 
   ::docker::run { 'broker':
-    image                 => 'redis',
+    image                 => 'redis:7.2.17-bookworm',
     systemd_restart       => always,
     net                   => dashboard,
     health_check_interval => 60,
   }
 
   # cleanup
-  ::docker::run { ['worker', 'scheduler']:
+  ::docker::run { ['worker', 'scheduler', 'dashboard-worker-dramatiq']:
     ensure           => absent,
     image            => "ghcr.io/internetstandards/dashboard:${image_tag}",
     extra_parameters => ['--security-opt seccomp=unconfined'],
