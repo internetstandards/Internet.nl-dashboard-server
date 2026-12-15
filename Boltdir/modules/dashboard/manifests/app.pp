@@ -319,6 +319,25 @@ class dashboard::app (
     stop_wait_time        => 60,
   }
 
+  # reduce disk IO load during autovacuum on big tables
+  # https://github.com/internetstandards/Internet.nl-dashboard/issues/703
+  $psql = '/usr/bin/docker exec --env LC_ALL=C db psql --no-psqlrc --username=dashboard --dbname=dashboard --set=ON_ERROR_STOP=1'
+  $vacuum_options = ['autovacuum_vacuum_cost_limit=100', 'autovacuum_vacuum_cost_delay=20']
+  $tables = ['scanners_endpointgenericscan', 'reporting_urlreport']
+
+  $checks = $vacuum_options.map |$option| {
+    "/usr/bin/grep --extended-regexp '^Options: (.*, )?${option}(,|$)'"
+  }
+
+  $tables.each |$table| {
+    exec { "configure autovacuum for ${table}":
+      provider => shell,
+      command  => "${psql} --command=\"ALTER TABLE public.${table} SET (${join($vacuum_options, ', ')})\"",
+      unless   => "${psql} --command='\\d+ public.${table}' | ${join($checks, ' | ')}",
+      require  => Exec['migrate-db'],
+    }
+  }
+
   ::docker::run { 'broker':
     image                 => 'redis:7.2.17-bookworm',
     systemd_restart       => always,
